@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AZUR MARINA RABAT - Quartier maritime intelligent de 32 hectares • Marina de luxe • Musée Méditerranéen • Smart City">
+    <meta name="keywords" content="AZUR MARINA, Rabat, Marina, Douar Askar, quartier intelligent, front de mer, smart city, Maroc">
+    <meta name="author" content="CHIHANI Mohammed Aboubakr & RITA SAADI - M1 Architecture UIR">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="AZUR MARINA RABAT - Quartier Maritime Intelligent">
+    <meta property="og:description" content="32 hectares de front de mer • 5% circulation automobile • 100% durable">
+    <meta property="og:type" content="website">
+    
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚓</text></svg>">
+    
+    <title>AZUR MARINA RABAT | Quartier Maritime Intelligent - 32 Hectares Front de Mer</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@babel/standalone/babel.min.js"></script>
+    
+    <style>
+        :root {
+            --primary: #0047AB;
+            --primary-light: #1E5EBC;
+            --secondary: #00A8CC;
+            --accent-gold: #D4AF37;
+            --accent-teal: #008B8B;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --dark: #0A1929;
+            --navy: #001F3F;
+            --light: #f8fafc;
+            --text-dark: #1a202c;
+            --text-light: #64748b;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ============================================
+           NAVBAR PREMIUM
+        ============================================ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 25, 41, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 0.5rem 0;
+            background: rgba(10, 25, 41, 0.98);
+        }
+
+        .navbar-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+        }
+
+        .navbar-logo-icon {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--secondary), var(--accent-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .navbar-logo-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--white), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+        }
+
+        .navbar-logo-text p {
+            font-size: 0.75rem;
+            color: var(--accent-gold);
+            letter-spacing: 3px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .navbar-menu {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .navbar-menu a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .navbar-menu a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent-teal));
+            transition: width 0.3s ease;
+        }
+
+        .navbar-menu a:hover {
+            color: var(--secondary);
+        }
+
+        .navbar-menu a:hover:after {
+            width: 100%;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* ============================================
+           HERO SECTION PREMIUM
+        ============================================ */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--navy) 0%, var(--dark) 100%);
+        }
+
+        .hero:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 168, 204, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.1) 0%, transparent 50%);
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 1200px;
+            padding: 0 2rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--accent-gold);
+            letter-spacing: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--white), var(--secondary), var(--accent-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.4s backwards;
+        }
+
+        .hero-description {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+            animation: fadeInUp 1s ease 0.6s backwards;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin-top: 3rem;
+            animation: fadeInUp 1s ease 0.8s backwards;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-gold), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+        }
+
+        .hero-stat-label {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 0.5rem;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .btn {
+            padding: 1.2rem 3rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary), var(--accent-teal));
+            color: var(--white);
+            box-shadow: 0 10px 30px rgba(0, 168, 204, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 168, 204, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--accent-gold);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent-gold);
+            color: var(--dark);
+            transform: translateY(-3px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator span {
+            display: block;
+            width: 30px;
+            height: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 25px;
+            position: relative;
+        }
+
+        .scroll-indicator span:before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background: var(--secondary);
+            border-radius: 50%;
+            animation: scroll 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        @keyframes scroll {
+            0% { opacity: 1; transform: translateX(-50%) translateY(0); }
+            100% { opacity: 0; transform: translateX(-50%) translateY(20px); }
+        }
+
+        /* ============================================
+           SECTIONS LAYOUT
+        ============================================ */
+        .section {
+            padding: 8rem 2rem;
+            position: relative;
+        }
+
+        .section-alt {
+            background: var(--white);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-subtitle {
+            font-size: 1rem;
+            color: var(--secondary);
+            letter-spacing: 3px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--dark);
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-description {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* ============================================
+           IMAGE GALLERY PREMIUM
+        ============================================ */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.5s ease;
+            cursor: pointer;
+            aspect-ratio: 16/10;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(10, 25, 41, 0.95), transparent);
+            padding: 2rem;
+            transform: translateY(100%);
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover .gallery-item-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-item-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery-item-description {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* ============================================
+           FEATURES GRID
+        ============================================ */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .feature-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 71, 171, 0.1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 71, 171, 0.1);
+            border-color: var(--secondary);
+        }
+
+        .feature-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .feature-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .feature-description {
+            color: var(--text-light);
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .feature-list li {
+            color: var(--text-light);
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .feature-list li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: 800;
+        }
+
+        /* ============================================
+           TECHNICAL SPECS
+        ============================================ */
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .spec-card {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 71, 171, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .spec-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0, 71, 171, 0.3);
+        }
+
+        .spec-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .spec-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .spec-label {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* ============================================
+           PROJECT DETAILS PREMIUM
+        ============================================ */
+        .project-details {
+            background: var(--white);
+            border-radius: 30px;
+            padding: 4rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+            margin-top: 4rem;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .detail-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--secondary);
+        }
+
+        .detail-section p {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .detail-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .detail-section li {
+            color: var(--text-light);
+            padding: 0.8rem 0;
+            padding-left: 2rem;
+            position: relative;
+            border-bottom: 1px solid rgba(0, 71, 171, 0.1);
+        }
+
+        .detail-section li:before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: 800;
+        }
+
+        /* ============================================
+           TIMELINE
+        ============================================ */
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 4rem auto;
+            padding: 2rem 0;
+        }
+
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--secondary), var(--accent-teal));
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            flex: 1;
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin: 0 2rem;
+        }
+
+        .timeline-marker {
+            width: 20px;
+            height: 20px;
+            background: var(--accent-gold);
+            border-radius: 50%;
+            border: 4px solid var(--white);
+            box-shadow: 0 0 0 4px var(--secondary);
+            position: relative;
+            z-index: 1;
+        }
+
+        .timeline-date {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-description {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* ============================================
+           CONTACT CTA
+        ============================================ */
+        .cta-section {
+            background: linear-gradient(135deg, var(--navy), var(--primary));
+            padding: 6rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.05)" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-description {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ============================================
+           FOOTER PREMIUM
+        ============================================ */
+        .footer {
+            background: var(--dark);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--white);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section p,
+        .footer-section li {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.8;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--secondary);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .footer-credits {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .footer-logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-gold), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .uir-badge {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* ============================================
+           RESPONSIVE
+        ============================================ */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .navbar-menu {
+                display: none;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .timeline:before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                flex-direction: column !important;
+                align-items: flex-start;
+                padding-left: 60px;
+            }
+
+            .timeline-content {
+                margin: 1rem 0;
+            }
+
+            .timeline-marker {
+                position: absolute;
+                left: 11px;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ============================================
+           LOADING ANIMATION
+        ============================================ */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease;
+        }
+
+        /* ============================================
+           UTILITY CLASSES
+        ============================================ */
+        .text-gradient {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .badge-success {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+
+        .badge-warning {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+
+        .badge-primary {
+            background: rgba(0, 71, 171, 0.1);
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        function AzurMarinaApp() {
+            const [scrolled, setScrolled] = useState(false);
+
+            useEffect(() => {
+                const handleScroll = () => {
+                    setScrolled(window.scrollY > 50);
+                };
+                window.addEventListener('scroll', handleScroll);
+                return () => window.removeEventListener('scroll', handleScroll);
+            }, []);
+
+            const scrollToSection = (id) => {
+                document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+            };
+
+            return (
+                <>
+                    {/* NAVBAR */}
+                    <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
+                        <div className="navbar-container">
+                            <a href="#" className="navbar-logo" onClick={() => scrollToSection('hero')}>
+                                <span className="navbar-logo-icon">⚓</span>
+                                <div className="navbar-logo-text">
+                                    <h1>AZUR MARINA</h1>
+                                    <p>RABAT</p>
+                                </div>
+                            </a>
+                            <ul className="navbar-menu">
+                                <li><a onClick={() => scrollToSection('concept')}>Concept</a></li>
+                                <li><a onClick={() => scrollToSection('gallery')}>Galerie</a></li>
+                                <li><a onClick={() => scrollToSection('technical')}>Technique</a></li>
+                                <li><a onClick={() => scrollToSection('features')}>Innovations</a></li>
+                                <li><a onClick={() => scrollToSection('contact')}>Contact</a></li>
+                            </ul>
+                        </div>
+                    </nav>
+
+                    {/* HERO SECTION */}
+                    <section id="hero" className="hero">
+                        <div className="hero-content">
+                            <p className="hero-subtitle">QUARTIER MARITIME INTELLIGENT</p>
+                            <h1 className="hero-title">AZUR MARINA<br/>RABAT</h1>
+                            <p className="hero-description">
+                                Un projet visionnaire de 32 hectares en front de mer, alliant innovation urbaine, 
+                                architecture durable et qualité de vie méditerranéenne. Marina de luxe, musée culturel 
+                                et smart city nouvelle génération.
+                            </p>
+                            
+                            <div className="hero-stats">
+                                <div className="hero-stat">
+                                    <span className="hero-stat-number">32ha</span>
+                                    <span className="hero-stat-label">Surface Totale</span>
+                                </div>
+                                <div className="hero-stat">
+                                    <span className="hero-stat-number">5%</span>
+                                    <span className="hero-stat-label">Circulation Auto</span>
+                                </div>
+                                <div className="hero-stat">
+                                    <span className="hero-stat-number">100%</span>
+                                    <span className="hero-stat-label">Durable</span>
+                                </div>
+                            </div>
+
+                            <div className="hero-cta">
+                                <button className="btn btn-primary" onClick={() => scrollToSection('gallery')}>
+                                    Découvrir le Projet
+                                </button>
+                                <button className="btn btn-secondary" onClick={() => scrollToSection('technical')}>
+                                    Données Techniques
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div className="scroll-indicator">
+                            <span></span>
+                        </div>
+                    </section>
+
+                    {/* CONCEPT SECTION */}
+                    <section id="concept" className="section">
+                        <div className="container">
+                            <div className="section-header">
+                                <p className="section-subtitle">VISION & CONCEPT</p>
+                                <h2 className="section-title">Un Quartier d'Exception</h2>
+                                <p className="section-description">
+                                    AZUR MARINA RABAT réinvente le concept de quartier maritime en créant une symbiose 
+                                    parfaite entre urbanisme innovant, préservation environnementale et excellence architecturale.
+                                </p>
+                            </div>
+
+                            <div className="features-grid">
+                                <div className="feature-card">
+                                    <span className="feature-icon">🏛️</span>
+                                    <h3 className="feature-title">Musée Méditerranéen</h3>
+                                    <p className="feature-description">
+                                        Un équipement culturel majeur célébrant le patrimoine méditerranéen et marocain, 
+                                        intégrant architecture contemporaine et traditions locales.
+                                    </p>
+                                    <ul className="feature-list">
+                                        <li>Architecture Néo-Mauresque</li>
+                                        <li>Espaces d'exposition permanents</li>
+                                        <li>Salles de conférences internationales</li>
+                                        <li>Jardins méditerranéens</li>
+                                    </ul>
+                                </div>
+
+                                <div className="feature-card">
+                                    <span className="feature-icon">⚓</span>
+                                    <h3 className="feature-title">Marina Premium</h3>
+                                    <p className="feature-description">
+                                        Port de plaisance de standing international avec 200+ postes d'amarrage, 
+                                        services nautiques haut de gamme et promenade maritime.
+                                    </p>
+                                    <ul className="feature-list">
+                                        <li>200+ postes d'amarrage</li>
+                                        <li>Club nautique exclusif</li>
+                                        <li>Restaurants & commerces waterfront</li>
+                                        <li>Services concierge maritime</li>
+                                    </ul>
+                                </div>
+
+                                <div className="feature-card">
+                                    <span className="feature-icon">🌱</span>
+                                    <h3 className="feature-title">Smart Mobility</h3>
+                                    <p className="feature-description">
+                                        Révolution urbaine avec seulement 5% de circulation automobile, 
+                                        privilégiant mobilité douce et systèmes innovants de déplacement.
+                                    </p>
+                                    <ul className="feature-list">
+                                        <li>Réseau piétonnier 10 km</li>
+                                        <li>Pistes cyclables sécurisées</li>
+                                        <li>Parking silo automatisé</li>
+                                        <li>Navettes électriques autonomes</li>
+                                    </ul>
+                                </div>
+
+                                <div className="feature-card">
+                                    <span className="feature-icon">🏗️</span>
+                                    <h3 className="feature-title">Architecture Durable</h3>
+                                    <p className="feature-description">
+                                        Bâtiments certifiés HQE avec toitures végétalisées, énergie renouvelable 
+                                        et gestion intelligente des ressources.
+                                    </p>
+                                    <ul className="feature-list">
+                                        <li>Certification HQE</li>
+                                        <li>Panneaux solaires intégrés</li>
+                                        <li>Récupération eaux pluviales</li>
+                                        <li>Matériaux biosourcés</li>
+                                    </ul>
+                                </div>
+
+                                <div className="feature-card">
+                                    <span className="feature-icon">🏘️</span>
+                                    <h3 className="feature-title">Mixité Urbaine</h3>
+                                    <p className="feature-description">
+                                        Quartier vivant 24/7 avec logements, bureaux, commerces, équipements culturels 
+                                        et espaces publics de qualité.
+                                    </p>
+                                    <ul className="feature-list">
+                                        <li>1500+ logements mixtes</li>
+                                        <li>50,000m² bureaux</li>
+                                        <li>Commerces & restaurants</li>
+                                        <li>Espaces publics paysagers</li>
+                                    </ul>
+                                </div>
+
+                                <div className="feature-card">
+                                    <span className="feature-icon">💡</span>
+                                    <h3 className="feature-title">Smart Technologies</h3>
+                                    <p className="feature-description">
+                                        Ville intelligente intégrant IoT, gestion énergétique optimisée, 
+                                        éclairage adaptatif et services numériques.
+                                    </p>
+                                    <ul className="feature-list">
+                                        <li>Capteurs IoT environnementaux</li>
+                                        <li>Éclairage LED adaptatif</li>
+                                        <li>Wi-Fi public 5G</li>
+                                        <li>Application mobile dédiée</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* GALLERY SECTION */}
+                    <section id="gallery" className="section section-alt">
+                        <div className="container">
+                            <div className="section-header">
+                                <p className="section-subtitle">VISUELS DU PROJET</p>
+                                <h2 className="section-title">Galerie Architecturale</h2>
+                                <p className="section-description">
+                                    Découvrez les différentes facettes d'AZUR MARINA à travers nos rendus 3D, 
+                                    plans de masse et perspectives architecturales.
+                                </p>
+                            </div>
+
+                            <div className="gallery">
+                                <div className="gallery-item">
+                                    <img src="MASSSE_PLAN_1_-_Photo.jpg" alt="Plan de Masse Général" />
+                                    <div className="gallery-item-overlay">
+                                        <h3 className="gallery-item-title">Plan de Masse Général</h3>
+                                        <p className="gallery-item-description">
+                                            Vue aérienne du projet montrant l'intégration harmonieuse de la marina, 
+                                            du tissu urbain et des espaces publics sur les 32 hectares du site.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div className="gallery-item">
+                                    <img src="MASSSE_PLAN_2_-_Photo.jpg" alt="Vue Axonométrique" />
+                                    <div className="gallery-item-overlay">
+                                        <h3 className="gallery-item-title">Vue Axonométrique</h3>
+                                        <p className="gallery-item-description">
+                                            Perspective isométrique révélant l'organisation spatiale, la marina avec ses 
+                                            200+ postes d'amarrage, et l'architecture contemporaine des îlots résidentiels.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div className="gallery-item">
+                                    <img src="V2_7_-_Photo.jpg" alt="Mosquée & Esplanade" />
+                                    <div className="gallery-item-overlay">
+                                        <h3 className="gallery-item-title">Mosquée & Esplanade Maritime</h3>
+                                        <p className="gallery-item-description">
+                                            Architecture néo-mauresque de la mosquée centrale avec son dôme majestueux, 
+                                            entourée de bassins réfléchissants et d'espaces publics paysagers.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div className="gallery-item">
+                                    <img src="V2_6_-_Photo.jpg" alt="Place Publique Centrale" />
+                                    <div className="gallery-item-overlay">
+                                        <h3 className="gallery-item-title">Place Publique Centrale</h3>
+                                        <p className="gallery-item-description">
+                                            Cœur du quartier avec la mosquée, jardins méditerranéens, canaux d'eau 
+                                            et promenades ombragées. Véritable lieu de vie et de rencontre.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div className="gallery-item">
+                                    <img src="1763602784902.jpg" alt="Îlot Résidentiel Modèle" />
+                                    <div className="gallery-item-overlay">
+                                        <h3 className="gallery-item-title">Îlot Résidentiel Modèle</h3>
+                                        <p className="gallery-item-description">
+                                            Tours résidentielles à architecture organique avec terrasses végétalisées, 
+                                            balcons continus et façades bioclimatiques. Exemple d'habitat durable premium.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* TECHNICAL SPECS */}
+                    <section id="technical" className="section">
+                        <div className="container">
+                            <div className="section-header">
+                                <p className="section-subtitle">DONNÉES TECHNIQUES</p>
+                                <h2 className="section-title">Prescriptions Urbanistiques</h2>
+                                <p className="section-description">
+                                    Conformité totale avec les réglementations marocaines et normes internationales 
+                                    d'urbanisme et de développement durable.
+                                </p>
+                            </div>
+
+                            <div className="specs-grid">
+                                <div className="spec-card">
+                                    <div className="spec-icon">📐</div>
+                                    <div className="spec-value">50%</div>
+                                    <div className="spec-label">COS</div>
+                                </div>
+
+                                <div className="spec-card">
+                                    <div className="spec-icon">🏗️</div>
+                                    <div className="spec-value">3.5</div>
+                                    <div className="spec-label">CUS</div>
+                                </div>
+
+                                <div className="spec-card">
+                                    <div className="spec-icon">📏</div>
+                                    <div className="spec-value">2.60m</div>
+                                    <div className="spec-label">H. Plafond</div>
+                                </div>
+
+                                <div className="spec-card">
+                                    <div className="spec-icon">🌊</div>
+                                    <div className="spec-value">1,2km</div>
+                                    <div className="spec-label">Façade Maritime</div>
+                                </div>
+
+                                <div className="spec-card">
+                                    <div className="spec-icon">⚓</div>
+                                    <div className="spec-value">200+</div>
+                                    <div className="spec-label">Postes Amarrage</div>
+                                </div>
+
+                                <div className="spec-card">
+                                    <div className="spec-icon">🏢</div>
+                                    <div className="spec-value">1500+</div>
+                                    <div className="spec-label">Logements</div>
+                                </div>
+
+                                <div className="spec-card">
+                                    <div className="spec-icon">🚗</div>
+                                    <div className="spec-value">5%</div>
+                                    <div className="spec-label">Circulation Auto</div>
+                                </div>
+
+                                <div className="spec-card">
+                                    <div className="spec-icon">🌱</div>
+                                    <div className="spec-value">40%</div>
+                                    <div className="spec-label">Espaces Verts</div>
+                                </div>
+                            </div>
+
+                            <div className="project-details">
+                                <div className="details-grid">
+                                    <div className="detail-section">
+                                        <h3>🏗️ Règles de Prospect</h3>
+                                        <ul>
+                                            <li><strong>0 à 11m :</strong> H = L (Hauteur égale à largeur)</li>
+                                            <li><strong>11 à 27m :</strong> H = 1.5L (Hauteur = 1.5 × largeur)</li>
+                                            <li><strong>+27m :</strong> H = 2L (Hauteur = 2 × largeur)</li>
+                                        </ul>
+                                        <p style={{marginTop: '1rem'}}>
+                                            Application stricte des règles de prospect garantissant ensoleillement optimal 
+                                            et qualité des espaces publics.
+                                        </p>
+                                    </div>
+
+                                    <div className="detail-section">
+                                        <h3>📊 Programme Mixte</h3>
+                                        <ul>
+                                            <li><strong>Résidentiel :</strong> 1500+ logements (F2-F5)</li>
+                                            <li><strong>Tertiaire :</strong> 50,000m² bureaux</li>
+                                            <li><strong>Commercial :</strong> 25,000m² retail</li>
+                                            <li><strong>Équipements :</strong> Musée, marina, mosquée</li>
+                                            <li><strong>Espaces publics :</strong> 12 hectares</li>
+                                        </ul>
+                                    </div>
+
+                                    <div className="detail-section">
+                                        <h3>🌍 Développement Durable</h3>
+                                        <ul>
+                                            <li><strong>Certification :</strong> HQE + LEED Silver</li>
+                                            <li><strong>Énergie :</strong> 40% renouvelable (solaire)</li>
+                                            <li><strong>Eau :</strong> Récupération 100% eaux pluviales</li>
+                                            <li><strong>Mobilité :</strong> 95% modes doux</li>
+                                            <li><strong>Déchets :</strong> Tri sélectif & compostage</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* INNOVATIONS */}
+                    <section id="features" className="section section-alt">
+                        <div className="container">
+                            <div className="section-header">
+                                <p className="section-subtitle">INNOVATIONS</p>
+                                <h2 className="section-title">Technologies & Solutions</h2>
+                                <p className="section-description">
+                                    Des solutions innovantes pour un quartier intelligent, durable et résilient.
+                                </p>
+                            </div>
+
+                            <div className="features-grid">
+                                <div className="feature-card">
+                                    <span className="feature-icon">🚗</span>
+                                    <h3 className="feature-title">Parking Silo Automatisé</h3>
+                                    <p className="feature-description">
+                                        Système révolutionnaire de stationnement automatique souterrain libérant l'espace 
+                                        public. Configuration rectangulaire optimale avec accès direct aux rues principales.
+                                    </p>
+                                    <ul className="feature-list">
+                                        <li>Capacité 2000+ véhicules</li>
+                                        <li>Temps moyen récupération : 90 secondes</li>
+                                        <li>Système 100% électrique</li>
+                                        <li>Réduction empreinte sol de 60%</li>
+                                    </ul>
+                                </div>
+
+                                <div className="feature-card">
+                                    <span className="feature-icon">🚴</span>
+                                    <h3 className="feature-title">Réseau Mobilité Douce</h3>
+                                    <p className="feature-description">
+                                        10 km de voies piétonnes et cyclables sécurisées, promenade maritime continue, 
+                                        stations vélopartage et navettes électriques autonomes.
+                                    </p>
+                                    <ul className="feature-list">
+                                        <li>Promenade maritime 2,5 km</li>
+                                        <li>20 stations vélopartage</li>
+                                        <li>Navettes autonomes 15 min</li>
+                                        <li>Accessibilité PMR totale</li>
+                                    </ul>
+                                </div>
+
+                                <div className="feature-card">
+                                    <span className="feature-icon">💧</span>
+                                    <h3 className="feature-title">Gestion Eau Intelligente</h3>
+                                    <p className="feature-description">
+                                        Système intégré de récupération eaux pluviales, bassins de rétention paysagers, 
+                                        irrigation intelligente et recyclage des eaux grises.
+                                    </p>
+                                    <ul className="feature-list">
+                                        <li>100% récupération eaux pluviales</li>
+                                        <li>Bassins rétention 50,000m³</li>
+                                        <li>Irrigation goutte-à-goutte</li>
+                                        <li>Station traitement intégrée</li>
+                                    </ul>
+                                </div>
+
+                                <div className="feature-card">
+                                    <span className="feature-icon">☀️</span>
+                                    <h3 className="feature-title">Énergie Solaire Intégrée</h3>
+                                    <p className="feature-description">
+                                        Panneaux photovoltaïques sur toitures et pergolas, éclairage public LED solaire, 
+                                        et optimisation énergétique via IA.
+                                    </p>
+                                    <ul className="feature-list">
+                                        <li>15,000m² panneaux solaires</li>
+                                        <li>Production 3 GWh/an</li>
+                                        <li>Éclairage 100% LED solaire</li>
+                                        <li>Autonomie partielle 40%</li>
+                                    </ul>
+                                </div>
+
+                                <div className="feature-card">
+                                    <span className="feature-icon">📱</span>
+                                    <h3 className="feature-title">Application Smart City</h3>
+                                    <p className="feature-description">
+                                        Plateforme digitale connectant résidents et visiteurs aux services, 
+                                        événements, mobilité et informations du quartier en temps réel.
+                                    </p>
+                                    <ul className="feature-list">
+                                        <li>Services & réservations</li>
+                                        <li>Info trafic temps réel</li>
+                                        <li>Agenda culturel</li>
+                                        <li>Alertes & notifications</li>
+                                    </ul>
+                                </div>
+
+                                <div className="feature-card">
+                                    <span className="feature-icon">🌳</span>
+                                    <h3 className="feature-title">Toitures Végétalisées</h3>
+                                    <p className="feature-description">
+                                        30,000m² de toitures jardins avec espèces méditerranéennes, potagers urbains 
+                                        et corridors écologiques pour biodiversité.
+                                    </p>
+                                    <ul className="feature-list">
+                                        <li>30,000m² surfaces végétalisées</li>
+                                        <li>500+ espèces locales</li>
+                                        <li>Potagers communautaires</li>
+                                        <li>Ruches & biodiversité</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* TIMELINE */}
+                    <section className="section">
+                        <div className="container">
+                            <div className="section-header">
+                                <p className="section-subtitle">CALENDRIER</p>
+                                <h2 className="section-title">Phasage du Projet</h2>
+                                <p className="section-description">
+                                    Développement progressif sur 5 ans garantissant qualité d'exécution et intégration harmonieuse.
+                                </p>
+                            </div>
+
+                            <div className="timeline">
+                                <div className="timeline-item">
+                                    <div className="timeline-content">
+                                        <div className="timeline-date">2025</div>
+                                        <div className="timeline-title">Phase 1 - Études & Conception</div>
+                                        <div className="timeline-description">
+                                            Études détaillées, conception architecturale, plans d'exécution, 
+                                            obtention permis de construire et préparation du site.
+                                        </div>
+                                    </div>
+                                    <div className="timeline-marker"></div>
+                                    <div style={{flex: 1}}></div>
+                                </div>
+
+                                <div className="timeline-item">
+                                    <div style={{flex: 1}}></div>
+                                    <div className="timeline-marker"></div>
+                                    <div className="timeline-content">
+                                        <div className="timeline-date">2026</div>
+                                        <div className="timeline-title">Phase 2 - Infrastructure</div>
+                                        <div className="timeline-description">
+                                            Travaux VRD, réseaux, terrassement marina, parking silo souterrain, 
+                                            voiries et espaces publics structurants.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="timeline-item">
+                                    <div className="timeline-content">
+                                        <div className="timeline-date">2027</div>
+                                        <div className="timeline-title">Phase 3 - Équipements Majeurs</div>
+                                        <div className="timeline-description">
+                                            Construction musée méditerranéen, mosquée, marina et ses installations, 
+                                            premiers îlots résidentiels et commerciaux.
+                                        </div>
+                                    </div>
+                                    <div className="timeline-marker"></div>
+                                    <div style={{flex: 1}}></div>
+                                </div>
+
+                                <div className="timeline-item">
+                                    <div style={{flex: 1}}></div>
+                                    <div className="timeline-marker"></div>
+                                    <div className="timeline-content">
+                                        <div className="timeline-date">2028</div>
+                                        <div className="timeline-title">Phase 4 - Développement Urbain</div>
+                                        <div className="timeline-description">
+                                            Achèvement îlots résidentiels, bureaux, commerces, 
+                                            aménagement paysager complet et systèmes smart city.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="timeline-item">
+                                    <div className="timeline-content">
+                                        <div className="timeline-date">2029</div>
+                                        <div className="timeline-title">Phase 5 - Livraison & Animation</div>
+                                        <div className="timeline-description">
+                                            Livraison finale, mise en service complète, 
+                                            lancement programmation culturelle et événementielle.
+                                        </div>
+                                    </div>
+                                    <div className="timeline-marker"></div>
+                                    <div style={{flex: 1}}></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* CTA SECTION */}
+                    <section id="contact" className="cta-section">
+                        <div className="cta-content">
+                            <h2 className="cta-title">Rejoignez l'Aventure AZUR MARINA</h2>
+                            <p className="cta-description">
+                                Investisseurs, futurs résidents, partenaires commerciaux... 
+                                Découvrez les opportunités exceptionnelles qu'offre ce projet unique.
+                            </p>
+                            <div className="cta-buttons">
+                                <button className="btn btn-primary">Télécharger la Brochure</button>
+                                <button className="btn btn-secondary">Prendre Rendez-vous</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* FOOTER */}
+                    <footer className="footer">
+                        <div className="footer-content">
+                            <div className="footer-section">
+                                <h3>AZUR MARINA RABAT</h3>
+                                <p>
+                                    Quartier maritime intelligent de nouvelle génération. 
+                                    32 hectares d'exception en front de mer, alliant innovation, 
+                                    durabilité et qualité de vie méditerranéenne.
+                                </p>
+                                <p style={{marginTop: '1rem'}}>
+                                    <strong>Localisation :</strong> Douar Askar, Rabat<br/>
+                                    <strong>Surface :</strong> 32 hectares<br/>
+                                    <strong>Livraison :</strong> 2029
+                                </p>
+                            </div>
+
+                            <div className="footer-section">
+                                <h3>Navigation</h3>
+                                <ul>
+                                    <li><a href="#concept">Concept</a></li>
+                                    <li><a href="#gallery">Galerie</a></li>
+                                    <li><a href="#technical">Technique</a></li>
+                                    <li><a href="#features">Innovations</a></li>
+                                    <li><a href="#contact">Contact</a></li>
+                                </ul>
+                            </div>
+
+                            <div className="footer-section">
+                                <h3>Réalisé par</h3>
+                                <p>
+                                    <strong>CHIHANI MOHAMMED ABOUBAKR</strong><br/>
+                                    <strong>RITA SAADI</strong><br/>
+                                    <br/>
+                                    <strong>Encadré par:</strong> MR SADIK<br/>
+                                    <br/>
+                                    Master 1 Architecture<br/>
+                                    Université Internationale de Rabat (UIR)<br/>
+                                    Année Académique 2025-2026
+                                </p>
+                                <p style={{marginTop: '1rem'}}>
+                                    <span className="badge badge-primary">UIR</span>
+                                    <span className="badge badge-success" style={{marginLeft: '0.5rem'}}>M1 Architecture</span>
+                                </p>
+                            </div>
+
+                            <div className="footer-section">
+                                <h3>Contact</h3>
+                                <p>
+                                    <strong>Email:</strong> info@azurmarina-rabat.ma<br/>
+                                    <strong>Tél:</strong> +212 5XX-XXXXXX<br/>
+                                    <strong>Adresse:</strong> Technopolis, Rabat<br/>
+                                </p>
+                                <div style={{marginTop: '1.5rem'}}>
+                                    <span className="badge badge-warning">En Développement</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="footer-bottom">
+                            <div className="footer-credits">
+                                <div className="footer-logo">
+                                    <span style={{fontSize: '2rem'}}>⚓</span>
+                                    <span className="footer-logo-text">AZUR MARINA RABAT</span>
+                                </div>
+                                <div>
+                                    <p style={{color: 'rgba(255,255,255,0.6)'}}>
+                                        © 2025-2026 AZUR MARINA RABAT • Tous droits réservés
+                                    </p>
+                                </div>
+                                <div className="uir-badge">
+                                    🎓 UIR - M1 Architecture
+                                </div>
+                            </div>
+                        </div>
+                    </footer>
+                </>
+            );
+        }
+
+        ReactDOM.render(<AzurMarinaApp />, document.getElementById('root'));
+    </script>
+</body>
+</html>
